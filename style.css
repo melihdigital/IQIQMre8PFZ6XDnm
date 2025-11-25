@@ -1,0 +1,503 @@
+:root {
+    --bg-color: #0f0f13;
+    --card-bg: #1a1a24;
+    --accent-color: #ff0055;
+    --accent-secondary: #00f2ff;
+    --text-color: #ffffff;
+    --text-secondary: #a0a0b0;
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(255, 0, 85, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(0, 242, 255, 0.15) 0%, transparent 40%);
+}
+
+/* Action Bar */
+.action-bar {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 15px;
+    z-index: 100;
+}
+
+.icon-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    backdrop-filter: blur(10px);
+}
+
+.icon-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+/* Game Container */
+.game-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    perspective: 1000px;
+}
+
+.card-stack {
+    position: relative;
+    width: 90%;
+    max-width: 400px;
+    aspect-ratio: 3/5;
+    max-height: 70vh;
+}
+
+.card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.card-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    opacity: 0.6;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+}
+
+.game-logo {
+    color: var(--accent-secondary);
+    text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+}
+
+.task-section {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.task-section h2 {
+    color: var(--accent-color);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    text-shadow: 0 0 15px rgba(255, 0, 85, 0.4);
+}
+
+#task-text {
+    font-size: 1.8rem;
+    line-height: 1.4;
+    font-weight: 700;
+}
+
+.divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    margin: 30px 0;
+}
+
+.penalty-section {
+    text-align: center;
+    padding-bottom: 20px;
+}
+
+.penalty-section h3 {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+#penalty-text {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: #fff;
+}
+
+.card-shine {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.03) 50%,
+            rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.instruction {
+    margin-top: 30px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    opacity: 0.6;
+    animation: pulse 2s infinite;
+}
+
+/* Modals */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    width: 90%;
+    max-width: 500px;
+    background: #1a1a24;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 25px;
+    z-index: 201;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.modal.active {
+    opacity: 1;
+    pointer-events: all;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 15px;
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.theme-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.theme-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+}
+
+.theme-btn:hover,
+.theme-btn.selected {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.lang-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.lang-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+}
+
+.lang-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.lang-btn.selected {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--accent-secondary);
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: transform 0.2s;
+}
+
+.primary-btn:hover {
+    transform: scale(1.02);
+}
+
+/* Animations */
+@keyframes pulse {
+    0% {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+
+    100% {
+        opacity: 0.4;
+    }
+}
+
+.card-enter {
+    animation: cardEnter 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.card-exit {
+    animation: cardExit 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes cardEnter {
+    from {
+        transform: translateY(50px) scale(0.9);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes cardExit {
+    from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-100px) rotate(-5deg);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .card-stack {
+        width: 85%;
+    }
+
+    #task-text {
+        font-size: 1.5rem;
+    }
+}
+
+/* Hidden Printable Area */
+#printable-area {
+    display: none;
+}
+
+/* PRINT STYLES */
+@media print {
+    body {
+        background: white !important;
+        color: black !important;
+        height: auto !important;
+        overflow: visible !important;
+        display: block !important;
+    }
+
+    .game-container,
+    .action-bar,
+    .modal,
+    .modal-overlay {
+        display: none !important;
+    }
+
+    #printable-area {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .print-card {
+        border: 1px solid #ccc;
+        border-radius: 14px;
+        padding: 20px;
+        aspect-ratio: 3/5;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        page-break-inside: avoid;
+        -webkit-print-color-adjust: exact;
+    }
+
+    /* Print Themes */
+    .theme-classic .print-card {
+        background: #1a1a24;
+        color: white;
+        border: 1px solid #333;
+    }
+
+    .theme-classic h3 {
+        color: #ff0055;
+    }
+
+    .theme-minimal .print-card {
+        background: white;
+        color: black;
+        border: 2px solid black;
+    }
+
+    .theme-retro .print-card {
+        background: #2b003b;
+        color: #00f2ff;
+        border: 2px solid #ff0055;
+        font-family: 'Courier New', monospace;
+    }
+
+    .theme-elegant .print-card {
+        background: #000;
+        color: #d4af37;
+        border: 1px solid #d4af37;
+        font-family: 'Playfair Display', serif;
+    }
+
+    .theme-tropical .print-card {
+        background: #ffecd2;
+        color: #008080;
+        border: 2px solid #ff6b6b;
+    }
+
+    .theme-gothic .print-card {
+        background: #2c2c2c;
+        color: #ccc;
+        border: 2px solid #555;
+        font-family: 'Times New Roman', serif;
+    }
+
+    .theme-casino .print-card {
+        background: #064e3b;
+        color: #fbbf24;
+        border: 4px double #fbbf24;
+    }
+
+    .theme-space .print-card {
+        background: #0b0d17;
+        color: #d0d6f9;
+        border: 1px solid #383b53;
+    }
+
+    .theme-graffiti .print-card {
+        background: #fff;
+        color: #000;
+        border: 3px solid #000;
+        font-family: 'Permanent Marker', cursive;
+    }
+
+    .theme-cyber .print-card {
+        background: #000;
+        color: #0f0;
+        border: 1px solid #0f0;
+        font-family: 'Press Start 2P', cursive;
+        font-size: 0.8rem;
+    }
+}

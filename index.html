@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRINKIT - Party Game</title>
+    <meta name="theme-color" content="#0f0f13">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" sizes="128x128" href="icons/icon-128.png">
+    <link rel="apple-touch-icon" sizes="512x512" href="icons/icon-512.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Permanent+Marker&family=Playfair+Display:wght@700&family=Press+Start+2P&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Action Bar -->
+    <div class="action-bar">
+        <button class="icon-btn" id="btn-how-to" title="How to Play">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+        </button>
+        <button class="icon-btn" id="btn-print" title="Print Cards">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+        </button>
+        <button class="icon-btn" id="btn-lang" title="Language">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                </path>
+            </svg>
+        </button>
+    </div>
+
+    <div class="game-container" id="game-container">
+        <div class="card-stack">
+            <div class="card card-enter" id="current-card">
+                <div class="card-content">
+                    <div class="card-header">
+                        <span id="card-id">--</span>
+                        <span class="game-logo">DRINKIT</span>
+                    </div>
+                    <div class="task-section">
+                        <h2 id="ui-task">TASK</h2>
+                        <p id="task-text">Tap screen to start!</p>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="penalty-section">
+                        <h3 id="ui-penalty">PENALTY</h3>
+                        <p id="penalty-text"></p>
+                    </div>
+                </div>
+                <div class="card-shine"></div>
+            </div>
+        </div>
+        <p class="instruction" id="ui-next">Tap for next card</p>
+    </div>
+
+    <div class="modal-overlay" id="modal-overlay"></div>
+
+    <div class="modal" id="modal-how-to">
+        <div class="modal-header">
+            <h2 id="modal-title-howto">How to Play</h2>
+            <button class="close-btn" aria-label="Close">X</button>
+        </div>
+        <div id="howto-content" class="modal-body">
+            <h3>Game Rules</h3>
+            <p>1. Players form a circle.</p>
+            <p>2. Tap the screen to draw a card.</p>
+            <p>3. Perform the task or drink the penalty.</p>
+            <p>4. Some cards affect the whole group!</p>
+            <p>5. Play until everyone gives up!</p>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-print">
+        <div class="modal-header">
+            <h2 id="modal-title-print">Print Cards</h2>
+            <button class="close-btn" aria-label="Close">X</button>
+        </div>
+        <div class="modal-body">
+            <p id="print-instruction">Select a theme and save as PDF.</p>
+            <div class="theme-grid" id="theme-grid"></div>
+            <button class="primary-btn" id="do-print">Print (PDF)</button>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-lang">
+        <div class="modal-header">
+            <h2 id="modal-title-lang">Language</h2>
+            <button class="close-btn" aria-label="Close">X</button>
+        </div>
+        <div class="modal-body">
+            <div class="lang-grid" id="lang-grid"></div>
+        </div>
+    </div>
+
+    <div id="printable-area"></div>
+
+    <script src="locales.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
